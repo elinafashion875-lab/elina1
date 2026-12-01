@@ -1,0 +1,1397 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>إلينا | Elina Fashion — متجر الأزياء الراقية</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-page: #ffffff;
+      --bg-soft: #f7f5f2;
+      --ink: #141414;
+      --muted: #6e6862;
+      --border: #e6e2dc;
+      --accent: #141414;
+    }
+
+    html[dir="rtl"] body {
+      font-family: 'Cairo', 'Inter', sans-serif;
+    }
+
+    html[dir="ltr"] body {
+      font-family: 'Inter', 'Cairo', sans-serif;
+    }
+
+    .font-serif-brand {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--ink);
+      overflow-x: hidden;
+    }
+
+    .hero-split-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      height: 540px;
+    }
+
+    @media (max-width: 1024px) {
+      .hero-split-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        height: 460px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .hero-split-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        height: 360px;
+      }
+    }
+
+    .aspect-card {
+      aspect-ratio: 3 / 4;
+    }
+
+    .aspect-look {
+      aspect-ratio: 4 / 5;
+    }
+
+    @keyframes toastPop {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .toast-anim {
+      animation: toastPop 0.22s ease-out forwards;
+    }
+
+    /* إخفاء شريط التمرير الأفقي في شريط الفئات على الشاشات الصغيرة مع إبقاء التمرير فعالاً */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- الشريط الإعلاني العلوي الأسود -->
+  <div class="w-full bg-black text-white text-center py-2 px-4 text-xs sm:text-[13px] font-medium tracking-wide">
+    <span id="announcementText">تغليف فاخر مع كل طلب</span>
+  </div>
+
+  <!-- صف اختيار اللغة العلوي -->
+  <div class="w-full bg-white pt-2 pb-1 px-4 flex items-center justify-center">
+    <div class="inline-flex items-center gap-4 text-xs text-[#222]" role="group" aria-label="Language switcher">
+      <button type="button" data-lang="tr" class="lang-btn hover:underline cursor-pointer">TR</button>
+      <button type="button" data-lang="en" class="lang-btn hover:underline cursor-pointer">EN</button>
+      <button type="button" data-lang="ar" class="lang-btn font-bold underline underline-offset-4 cursor-pointer">العربية</button>
+    </div>
+  </div>
+
+  <!-- الترويسة الرئيسية: دخول الأعضاء / المفضلة / السلة — شعار ELINA — حقل البحث -->
+  <header class="w-full bg-white border-b border-[#ece8e2] sticky top-0 z-30">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-8 py-3 flex items-center justify-between gap-4">
+
+      <!-- الجهة المقابلة للشعار: دخول الأعضاء + المفضلة + السلة -->
+      <div class="flex items-center gap-4 sm:gap-6 shrink-0">
+        <button id="openLoginBtn" type="button" class="flex flex-col items-center gap-0.5 text-[11px] sm:text-xs text-[#1a1a1a] hover:text-[#6e6862] transition-colors cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
+          </svg>
+          <span id="loginLabel">دخول الأعضاء</span>
+        </button>
+
+        <button id="openFavBtn" type="button" class="relative flex flex-col items-center gap-0.5 text-[11px] sm:text-xs text-[#1a1a1a] hover:text-[#6e6862] transition-colors cursor-pointer">
+          <span id="favCountBadge" class="absolute -top-1.5 start-1/2 -translate-x-1/2 bg-black text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">0</span>
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" />
+          </svg>
+          <span id="favLabel">المفضلة</span>
+        </button>
+
+        <button id="openCartBtn" type="button" class="relative flex flex-col items-center gap-0.5 text-[11px] sm:text-xs text-[#1a1a1a] hover:text-[#6e6862] transition-colors cursor-pointer">
+          <span id="cartCountBadge" class="absolute -top-1.5 start-1/2 -translate-x-1/2 bg-black text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">0</span>
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007z" />
+          </svg>
+          <span id="cartLabel">السلة</span>
+        </button>
+      </div>
+
+      <!-- شعار المتجر في المنتصف -->
+      <a href="#top" class="text-center select-none shrink-0 focus:outline-none">
+        <div class="font-serif-brand text-3xl sm:text-4xl font-semibold tracking-[0.14em] leading-none text-[#141414]">ELINA</div>
+        <div class="text-[9px] sm:text-[10px] tracking-[0.45em] text-[#555] mt-1 font-medium">FASHION</div>
+      </a>
+
+      <!-- حقل البحث -->
+      <div class="w-36 sm:w-56 md:w-64">
+        <input
+          id="headerSearchInput"
+          type="search"
+          class="w-full border border-[#d8d3cb] focus:border-black rounded-sm px-3 py-1.5 text-xs sm:text-sm text-[#141414] placeholder:text-[#8c857e] outline-none transition-colors bg-white"
+          placeholder="بحث..."
+        />
+      </div>
+    </div>
+
+    <!-- شريط التنقل بين الفئات أسفل الترويسة -->
+    <nav id="categoryNav" class="max-w-[1440px] mx-auto px-4 sm:px-8 pb-2.5 pt-0.5 flex items-center justify-center gap-4 sm:gap-7 overflow-x-auto no-scrollbar text-xs sm:text-[13px] font-medium text-[#222]">
+      <!-- تُملأ ديناميكياً عبر الجافاسكريبت -->
+    </nav>
+  </header>
+
+  <!-- بانر بطولي رباعي اللوحات مع نص وسطي -->
+  <section id="top" class="relative w-full overflow-hidden border-b border-[#e6e2dc]">
+    <div class="hero-split-grid w-full">
+      <!-- لوحة 1: سترة كحلية فوق قميص أبيض بحزام -->
+      <div class="relative w-full h-full overflow-hidden bg-[#dcd6ce]">
+        <img
+          src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=900&q=85"
+          onerror="this.src='https://placehold.co/500x700/2c3545/ffffff?text=Navy+Tailored+Vest'"
+          alt="سترة كحلية فوق قميص أبيض"
+          class="w-full h-full object-cover object-center"
+        />
+      </div>
+
+      <!-- لوحة 2: طقم بني على ضفاف خضراء -->
+      <div class="relative w-full h-full overflow-hidden bg-[#4a5d4e]">
+        <img
+          src="https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=900&q=85"
+          onerror="this.src='https://placehold.co/500x700/5a4636/ffffff?text=Brown+Linen+Set'"
+          alt="طقم بني أنيق"
+          class="w-full h-full object-cover object-center"
+        />
+      </div>
+
+      <!-- لوحة 3: إطلالة محتشمة بلوزة مشجرة وبنطال بيج -->
+      <div class="relative w-full h-full overflow-hidden bg-[#c9bfb5]">
+        <img
+          src="https://images.unsplash.com/photo-1583391733956-6c78276477e2?auto=format&fit=crop&w=900&q=85"
+          onerror="this.src='https://placehold.co/500x700/9e8f80/ffffff?text=Modest+Chic+Set'"
+          alt="إطلالة محتشمة بلوزة مشجرة وبنطال بيج"
+          class="w-full h-full object-cover object-center"
+        />
+      </div>
+
+      <!-- لوحة 4: بلوزة كريمية وتنورة مشجرة -->
+      <div class="relative w-full h-full overflow-hidden bg-[#d8cfc4]">
+        <img
+          src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=900&q=85"
+          onerror="this.src='https://placehold.co/500x700/b8a898/ffffff?text=Cream+Blouse+%26+Skirt'"
+          alt="بلوزة كريمية وتنورة مشجرة"
+          class="w-full h-full object-cover object-center"
+        />
+      </div>
+    </div>
+
+    <!-- طبقة تظليل خفيفة لإبراز النص الأبيض -->
+    <div class="absolute inset-0 bg-black/28 pointer-events-none"></div>
+
+    <!-- المحتوى النصي في منتصف البانر تماماً -->
+    <div class="absolute inset-0 flex flex-col items-center justify-center text-center text-white px-4">
+      <p id="heroKicker" class="text-xs sm:text-sm font-medium tracking-wide mb-2 drop-shadow">المجموعة الجديدة</p>
+      <h1 class="font-serif-brand text-5xl sm:text-7xl md:text-8xl font-normal tracking-[0.14em] leading-none drop-shadow">ELINA</h1>
+      <p class="text-[11px] sm:text-xs tracking-[0.55em] mt-2 mb-4 font-medium drop-shadow">FASHION</p>
+      <p id="heroTagline" class="text-xs sm:text-base max-w-xl font-medium mb-6 drop-shadow">
+        أناقة هادئة وتفاصيل مصنوعة بعناية، لإطلالة ترقى معك دائماً
+      </p>
+      <a
+        id="heroShopBtn"
+        href="#catalogSection"
+        class="bg-white hover:bg-[#f4f1ec] text-[#141414] text-xs sm:text-sm font-semibold px-10 py-3 rounded-xs shadow-md transition-colors"
+      >
+        تسوقي الآن
+      </a>
+    </div>
+  </section>
+
+  <!-- المحتوى الرئيسي للمتجر -->
+  <main class="flex-1">
+    <!-- قسم المنتجات والكتالوج -->
+    <section id="catalogSection" class="max-w-[1440px] mx-auto px-4 sm:px-8 py-12 sm:py-16">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 border-b border-[#ece8e2] pb-4">
+        <div>
+          <h2 id="catalogHeading" class="text-2xl sm:text-3xl font-bold text-[#141414]">وصل حديثاً</h2>
+          <p id="catalogSub" class="text-xs sm:text-sm text-[#6e6862] mt-1">تشكيلة مختارة بعناية — اضغطي على أي قطعة لاختيار المقاس أو الإضافة للمفضلة</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button
+            id="showAllBtn"
+            type="button"
+            class="border border-[#d8d3cb] hover:border-black px-4 py-2 text-xs font-semibold transition-colors cursor-pointer"
+          >
+            عرض جميع المنتجات
+          </button>
+        </div>
+      </div>
+
+      <!-- شبكة بطاقات المنتجات (#grid) -->
+      <div id="grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- تُملأ ديناميكياً -->
+      </div>
+      <div id="emptyGridBox" class="hidden text-center py-12 space-y-3 border border-[#ece8e2] bg-[#faf9f7] mt-6">
+        <p id="emptyGridMsg" class="text-sm text-[#6e6862]">لا توجد منتجات مطابقة لبحثك الحالي.</p>
+        <button
+          id="resetSearchBtn"
+          type="button"
+          class="bg-black text-white px-5 py-2 text-xs font-semibold cursor-pointer"
+        >
+          إعادة تعيين الفلاتر
+        </button>
+      </div>
+    </section>
+
+    <!-- قسم الإطلالات المتكاملة (#looks) -->
+    <section id="looksSection" class="bg-[#f7f5f2] border-t border-[#e6e2dc] py-12 sm:py-16">
+      <div class="max-w-[1440px] mx-auto px-4 sm:px-8">
+        <div class="mb-8">
+          <h2 id="looksHeading" class="text-2xl sm:text-3xl font-bold text-[#141414]">تسوقي الإطلالة</h2>
+          <p id="looksSub" class="text-xs sm:text-sm text-[#6e6862] mt-1">تنسيقات جاهزة تجمع بين الرقي والراحة اليومية</p>
+        </div>
+        <div id="looks" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- تُملأ ديناميكياً -->
+        </div>
+      </div>
+    </section>
+
+    <!-- قسم رموز حسابات التواصل الاجتماعي فقط (إنستغرام، فيسبوك، تيك توك) -->
+    <section id="socialSection" class="bg-white border-t border-[#e6e2dc] py-10">
+      <div class="max-w-[1440px] mx-auto px-4 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <p id="socialHeading" class="text-sm sm:text-base font-bold text-[#141414]">تواصلي معنا</p>
+        <div id="socialGrid" class="flex items-center justify-center gap-4">
+          <!-- تُملأ ديناميكياً عبر الجافاسكريبت -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- فوتر منظم مع رموز التواصل الاجتماعي وشريط بحث سفلي -->
+  <footer class="bg-[#141414] text-white pt-12 pb-8 px-4 sm:px-8">
+    <div class="max-w-[1440px] mx-auto space-y-10">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 pb-8 border-b border-white/15">
+        <!-- نبذة -->
+        <div class="space-y-3">
+          <div>
+            <span class="font-serif-brand text-2xl tracking-[0.14em]">ELINA FASHION</span>
+            <p id="footerDesc" class="text-xs text-[#c7c0b8] mt-2 leading-relaxed">
+              علامة أزياء تعنى بالتفاصيل الهادئة والقصّات المريحة مع تغليف فاخر يصلك أينما كنتِ.
+            </p>
+          </div>
+        </div>
+
+        <!-- روابط سريعة للفئات -->
+        <div class="space-y-2.5">
+          <h3 id="footerCatsTitle" class="text-xs font-bold uppercase tracking-wider text-white">الأقسام</h3>
+          <ul id="footerCatsList" class="space-y-1.5 text-xs text-[#c7c0b8]">
+            <!-- تُملأ ديناميكياً -->
+          </ul>
+        </div>
+
+        <!-- خدمة العملاء -->
+        <div class="space-y-2.5">
+          <h3 id="footerCareTitle" class="text-xs font-bold uppercase tracking-wider text-white">خدمة العملاء</h3>
+          <ul id="footerCareList" class="space-y-1.5 text-xs text-[#c7c0b8]">
+            <!-- تُملأ ديناميكياً -->
+          </ul>
+        </div>
+
+        <!-- رموز التواصل الاجتماعي والبحث -->
+        <div class="space-y-4">
+          <div class="space-y-2.5">
+            <h3 id="footerSocialTitle" class="text-xs font-bold uppercase tracking-wider text-white">حسابات التواصل الاجتماعي</h3>
+            <div id="footerSocialIcons" class="flex items-center gap-3">
+              <!-- تُملأ ديناميكياً -->
+            </div>
+          </div>
+          <div class="w-full">
+            <input
+              id="footerSearchInput"
+              type="search"
+              class="w-full bg-white text-[#141414] placeholder:text-[#777] px-3.5 py-2 text-xs rounded-xs outline-none"
+              placeholder="ابحث هنا..."
+            />
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#b8b0a8]">
+        <p id="footerNote">تغليف فاخر مع كل طلب • إسطنبول وجميع المدن</p>
+        <p dir="ltr">© 2026 ELINA FASHION</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- سلة المشتريات المنزلقة (#drawer) -->
+  <div id="drawer" class="fixed inset-0 z-50 hidden bg-black/50 justify-end" role="dialog" aria-modal="true">
+    <aside class="bg-white w-full max-w-md h-full flex flex-col justify-between shadow-2xl">
+      <div class="px-5 py-4 border-b border-[#ece8e2] flex items-center justify-between">
+        <h3 id="drawerTitle" class="text-base font-bold text-[#141414]">سلة المشتريات</h3>
+        <button id="closeDrawerBtn" type="button" class="w-8 h-8 bg-[#f7f5f2] hover:bg-[#ece8e2] flex items-center justify-center text-sm font-bold cursor-pointer">✕</button>
+      </div>
+
+      <div id="drawerBody" class="flex-1 overflow-y-auto p-5 space-y-3">
+        <!-- تُملأ ديناميكياً -->
+      </div>
+
+      <div class="p-5 border-t border-[#ece8e2] bg-[#faf9f7] space-y-3">
+        <div class="flex items-center justify-between text-sm font-bold">
+          <span id="drawerSubtotalLabel">المجموع الفرعي</span>
+          <span id="drawerSubtotalVal">0 ₺</span>
+        </div>
+        <button id="drawerCheckoutBtn" type="button" class="w-full bg-black hover:bg-[#2c2c2c] disabled:opacity-40 text-white py-3 text-xs sm:text-sm font-semibold cursor-pointer">
+          إتمام الطلب وإرسال الفاتورة للواتساب
+        </button>
+        <div id="drawerOrderMsg" class="hidden p-3 bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs leading-relaxed space-y-2"></div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- نافذة المفضلة -->
+  <div id="favModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/55 p-4" role="dialog" aria-modal="true">
+    <div class="bg-white w-full max-w-lg max-h-[85vh] flex flex-col shadow-2xl border border-[#e6e2dc]">
+      <div class="px-5 py-4 border-b border-[#ece8e2] flex items-center justify-between">
+        <h3 id="favModalTitle" class="text-base font-bold">قائمة المفضلة</h3>
+        <button id="closeFavModalBtn" type="button" class="w-8 h-8 bg-[#f7f5f2] flex items-center justify-center font-bold cursor-pointer">✕</button>
+      </div>
+      <div id="favModalBody" class="p-5 overflow-y-auto space-y-3"></div>
+    </div>
+  </div>
+
+  <!-- نافذة دخول الأعضاء -->
+  <div id="loginModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/55 p-4" role="dialog" aria-modal="true">
+    <div class="bg-white w-full max-w-md p-6 shadow-2xl border border-[#e6e2dc] space-y-4">
+      <div class="flex items-center justify-between border-b border-[#ece8e2] pb-3">
+        <h3 id="loginModalTitle" class="text-base font-bold">دخول الأعضاء</h3>
+        <button id="closeLoginModalBtn" type="button" class="w-8 h-8 bg-[#f7f5f2] flex items-center justify-center font-bold cursor-pointer">✕</button>
+      </div>
+      <form id="loginForm" class="space-y-3">
+        <div>
+          <label id="emailFieldLabel" class="block text-xs font-semibold mb-1">البريد الإلكتروني</label>
+          <input id="loginEmail" type="email" required placeholder="name@example.com" class="w-full border border-[#d8d3cb] px-3 py-2 text-sm outline-none focus:border-black" />
+        </div>
+        <button id="loginSubmitBtn" type="submit" class="w-full bg-black text-white py-2.5 text-xs sm:text-sm font-semibold cursor-pointer">تسجيل الدخول</button>
+      </form>
+      <div id="loginStatusMsg" class="hidden p-3 bg-[#f7f5f2] border border-[#e6e2dc] text-xs text-[#141414]"></div>
+    </div>
+  </div>
+
+  <!-- نافذة معاينة المنتج السريعة -->
+  <div id="quickModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/55 p-4" role="dialog" aria-modal="true">
+    <div class="bg-white w-full max-w-2xl max-h-[90vh] overflow-y-auto shadow-2xl border border-[#e6e2dc]">
+      <div class="px-5 py-4 border-b border-[#ece8e2] flex items-center justify-between">
+        <h3 id="quickModalTitle" class="text-base font-bold">تفاصيل المنتج</h3>
+        <button id="closeQuickModalBtn" type="button" class="w-8 h-8 bg-[#f7f5f2] flex items-center justify-center font-bold cursor-pointer">✕</button>
+      </div>
+      <div class="p-5 grid grid-cols-1 sm:grid-cols-2 gap-6">
+        <div class="aspect-card bg-[#f7f5f2] overflow-hidden">
+          <img id="quickImg" src="" onerror="this.src='https://placehold.co/500x700/ece8e2/141414?text=ELINA'" alt="" class="w-full h-full object-cover" />
+        </div>
+        <div class="flex flex-col justify-between space-y-4">
+          <div class="space-y-2">
+            <p id="quickCatLabel" class="text-xs text-[#6e6862] font-medium"></p>
+            <h4 id="quickName" class="text-lg font-bold text-[#141414]"></h4>
+            <p id="quickPrice" class="text-base font-bold text-[#141414]"></p>
+            <p id="quickDesc" class="text-xs sm:text-sm text-[#6e6862] leading-relaxed"></p>
+            <div class="pt-2">
+              <p id="quickSizePrompt" class="text-xs font-bold mb-2">المقاس:</p>
+              <div id="quickSizesBox" class="flex flex-wrap gap-2"></div>
+            </div>
+          </div>
+          <button id="quickAddBtn" type="button" class="w-full bg-black hover:bg-[#2c2c2c] text-white py-3 text-xs sm:text-sm font-semibold cursor-pointer">أضف إلى السلة</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- إشعارات Toast -->
+  <div id="toastArea" class="fixed bottom-5 end-4 z-60 flex flex-col gap-2 max-w-xs pointer-events-none"></div>
+
+  <script>
+    const WHATSAPP_PHONE = '905313564034';
+
+    const I18N = {
+      ar: {
+        dir: 'rtl',
+        announcement: 'تغليف فاخر مع كل طلب',
+        login: 'دخول الأعضاء',
+        favorites: 'المفضلة',
+        cart: 'السلة',
+        searchPlaceholder: 'بحث...',
+        heroKicker: 'المجموعة الجديدة',
+        heroTagline: 'أناقة هادئة وتفاصيل مصنوعة بعناية، لإطلالة ترقى معك دائماً',
+        heroShopBtn: 'تسوقي الآن',
+        showAll: 'عرض جميع المنتجات',
+        catalogSub: 'تشكيلة مختارة بعناية — اضغطي على أي قطعة لاختيار المقاس أو الإضافة للمفضلة',
+        emptyGrid: 'لا توجد منتجات مطابقة لبحثك الحالي.',
+        resetFilters: 'إعادة تعيين الفلاتر',
+        looksHeading: 'تسوقي الإطلالة',
+        looksSub: 'تنسيقات جاهزة تجمع بين الرقي والراحة اليومية',
+        socialHeading: 'تواصلي معنا',
+        footerDesc: 'علامة أزياء تعنى بالتفاصيل الهادئة والقصّات المريحة مع تغليف فاخر يصلك أينما كنتِ.',
+        footerCatsTitle: 'الأقسام',
+        footerCareTitle: 'خدمة العملاء',
+        footerSocialTitle: 'حسابات التواصل الاجتماعي',
+        careLinks: [
+          { label: 'سياسة الشحن والتغليف', action: 'shipping' },
+          { label: 'دليل المقاسات (38–46)', action: 'sizes' },
+          { label: 'الاستبدال والاسترجاع', action: 'returns' },
+          { label: 'دخول الأعضاء', action: 'login' }
+        ],
+        footerNote: 'تغليف فاخر مع كل طلب • إسطنبول وجميع المدن',
+        footerSearch: 'ابحث هنا...',
+        addToCart: 'أضف إلى السلة',
+        quickView: 'معاينة سريعة',
+        selectSize: 'المقاس:',
+        sizeShort: 'مقاس',
+        drawerTitle: 'سلة المشتريات',
+        subtotal: 'المجموع الفرعي',
+        checkout: 'إتمام الطلب وإرسال الفاتورة للواتساب',
+        emptyCart: 'السلة فارغة حالياً.',
+        addedToast: (n, s) => `تمت إضافة "${n}" (${s}) إلى السلة`,
+        favAdded: (n) => `تمت إضافة "${n}" إلى المفضلة`,
+        favRemoved: (n) => `تمت إزالة "${n}" من المفضلة`,
+        checkoutDone: (t) => `تم تجهيز الفاتورة بقيمة ${t} ₺ وفتح واتساب لإرسالها.`,
+        openWaInvoice: 'فتح واتساب لإرسال الفاتورة',
+        invoiceHeader: 'فاتورة طلب جديدة - ELINA FASHION',
+        invoiceItem: (name, size, qty, lineTotal) => `• ${name} | مقاس: ${size} | الكمية: ${qty} | المجموع: ${lineTotal} ₺`,
+        invoiceTotal: (total) => `الإجمالي النهائي: ${total} ₺`,
+        loginTitle: 'دخول الأعضاء',
+        emailLabel: 'البريد الإلكتروني',
+        loginBtn: 'تسجيل الدخول',
+        loggedInMsg: (e) => `مرحباً بك في إلينا (${e}) — تم تسجيل الدخول بنجاح.`,
+        favTitle: 'قائمة المفضلة',
+        emptyFav: 'لا توجد منتجات في المفضلة بعد.',
+        addLookBtn: 'إضافة الإطلالة للسلة',
+        lookAddedToast: (t) => `تمت إضافة إطلالة "${t}" إلى السلة`,
+        cats: {
+          new: 'وصل حديثاً',
+          sets: 'أطقم',
+          bottoms: 'ملابس سفلية',
+          dresses: 'فساتين',
+          tops: 'ملابس علوية',
+          outerwear: 'ملابس خارجية',
+          accessories: 'إكسسوارات',
+          sale: 'تخفيضات'
+        }
+      },
+      en: {
+        dir: 'ltr',
+        announcement: 'Luxury gift packaging with every order',
+        login: 'Member Login',
+        favorites: 'Wishlist',
+        cart: 'Cart',
+        searchPlaceholder: 'Search...',
+        heroKicker: 'New Collection',
+        heroTagline: 'Quiet elegance and crafted details, for a look that stays with you',
+        heroShopBtn: 'Shop Now',
+        showAll: 'Show All Products',
+        catalogSub: 'Curated pieces — select a size or save to your wishlist',
+        emptyGrid: 'No products matched your current search or category.',
+        resetFilters: 'Reset Filters',
+        looksHeading: 'Shop The Look',
+        looksSub: 'Complete outfits styled for calm refinement and everyday ease',
+        socialHeading: 'Follow Us',
+        footerDesc: 'A fashion house focused on quiet details, fluid silhouettes, and luxury packaging.',
+        footerCatsTitle: 'Categories',
+        footerCareTitle: 'Customer Care',
+        footerSocialTitle: 'Social Media',
+        careLinks: [
+          { label: 'Shipping & Packaging', action: 'shipping' },
+          { label: 'Size Guide (38–46)', action: 'sizes' },
+          { label: 'Returns & Exchanges', action: 'returns' },
+          { label: 'Member Login', action: 'login' }
+        ],
+        footerNote: 'Luxury packaging with every order • Istanbul & Nationwide',
+        footerSearch: 'Search here...',
+        addToCart: 'Add to Cart',
+        quickView: 'Quick View',
+        selectSize: 'Size:',
+        sizeShort: 'Size',
+        drawerTitle: 'Shopping Cart',
+        subtotal: 'Subtotal',
+        checkout: 'Checkout & Send Invoice to WhatsApp',
+        emptyCart: 'Your cart is currently empty.',
+        addedToast: (n, s) => `Added "${n}" (${s}) to cart`,
+        favAdded: (n) => `Saved "${n}" to wishlist`,
+        favRemoved: (n) => `Removed "${n}" from wishlist`,
+        checkoutDone: (t) => `Invoice prepared for ${t} ₺ and WhatsApp opened to send it.`,
+        openWaInvoice: 'Open WhatsApp to Send Invoice',
+        invoiceHeader: 'New Order Invoice - ELINA FASHION',
+        invoiceItem: (name, size, qty, lineTotal) => `• ${name} | Size: ${size} | Qty: ${qty} | Total: ${lineTotal} ₺`,
+        invoiceTotal: (total) => `Grand Total: ${total} ₺`,
+        loginTitle: 'Member Login',
+        emailLabel: 'Email Address',
+        loginBtn: 'Sign In',
+        loggedInMsg: (e) => `Welcome to Elina (${e}) — signed in.`,
+        favTitle: 'Wishlist',
+        emptyFav: 'No saved items yet.',
+        addLookBtn: 'Add Look to Cart',
+        lookAddedToast: (t) => `Added "${t}" look to cart`,
+        cats: {
+          new: 'New In',
+          sets: 'Sets',
+          bottoms: 'Bottoms',
+          dresses: 'Dresses',
+          tops: 'Tops',
+          outerwear: 'Outerwear',
+          accessories: 'Accessories',
+          sale: 'Sale'
+        }
+      },
+      tr: {
+        dir: 'ltr',
+        announcement: 'Her siparişte özel lüks paketleme',
+        login: 'Üye Girişi',
+        favorites: 'Favoriler',
+        cart: 'Sepet',
+        searchPlaceholder: 'Ara...',
+        heroKicker: 'Yeni Koleksiyon',
+        heroTagline: 'Sakin zarafet ve özenli detaylar, her an size eşlik eden şıklık için',
+        heroShopBtn: 'Hemen Alışverişe Başla',
+        showAll: 'Tüm Ürünleri Gör',
+        catalogSub: 'Özenle seçilmiş parçalar — beden seçin veya favorilere ekleyin',
+        emptyGrid: 'Aramanızla veya kategori seçiminizle eşleşen ürün bulunamadı.',
+        resetFilters: 'Filtreleri Sıfırla',
+        looksHeading: 'Kombini Satın Al',
+        looksSub: 'Günlük konfor ve zarafeti bir araya getiren hazır kombinler',
+        socialHeading: 'Bizi Takip Edin',
+        footerDesc: 'Sakin detaylar, akıcı kesimler ve her siparişte lüks paketleme sunan moda markası.',
+        footerCatsTitle: 'Kategoriler',
+        footerCareTitle: 'Müşteri Hizmetleri',
+        footerSocialTitle: 'Sosyal Medya',
+        careLinks: [
+          { label: 'Kargo ve Paketleme', action: 'shipping' },
+          { label: 'Beden Rehberi (38–46)', action: 'sizes' },
+          { label: 'İade ve Değişim', action: 'returns' },
+          { label: 'Üye Girişi', action: 'login' }
+        ],
+        footerNote: 'Her siparişte lüks paketleme • İstanbul ve tüm Türkiye',
+        footerSearch: 'Burada ara...',
+        addToCart: 'Sepete Ekle',
+        quickView: 'Hızlı İncele',
+        selectSize: 'Beden:',
+        sizeShort: 'Beden',
+        drawerTitle: 'Sepetim',
+        subtotal: 'Ara Toplam',
+        checkout: 'Siparişi Tamamla ve Faturayı WhatsApp’a Gönder',
+        emptyCart: 'Sepetiniz şu anda boş.',
+        addedToast: (n, s) => `"${n}" (${s}) sepete eklendi`,
+        favAdded: (n) => `"${n}" favorilere eklendi`,
+        favRemoved: (n) => `"${n}" favorilerden çıkarıldı`,
+        checkoutDone: (t) => `${t} ₺ tutarındaki fatura hazırlandı ve WhatsApp açıldı.`,
+        openWaInvoice: 'Faturayı Göndermek İçin WhatsApp’ı Aç',
+        invoiceHeader: 'Yeni Sipariş Faturası - ELINA FASHION',
+        invoiceItem: (name, size, qty, lineTotal) => `• ${name} | Beden: ${size} | Adet: ${qty} | Tutar: ${lineTotal} ₺`,
+        invoiceTotal: (total) => `Genel Toplam: ${total} ₺`,
+        loginTitle: 'Üye Girişi',
+        emailLabel: 'E-posta Adresi',
+        loginBtn: 'Giriş Yap',
+        loggedInMsg: (e) => `Elina’ya hoş geldiniz (${e}) — giriş yapıldı.`,
+        favTitle: 'Favorilerim',
+        emptyFav: 'Henüz favori ürün eklenmedi.',
+        addLookBtn: 'Kombini Sepete Ekle',
+        lookAddedToast: (t) => `"${t}" kombini sepete eklendi`,
+        cats: {
+          new: 'Yeni Gelenler',
+          sets: 'Takımlar',
+          bottoms: 'Alt Giyim',
+          dresses: 'Elbiseler',
+          tops: 'Üst Giyim',
+          outerwear: 'Dış Giyim',
+          accessories: 'Aksesuarlar',
+          sale: 'İndirim'
+        }
+      }
+    };
+
+    const PRODUCTS = [
+      {
+        id: 'p1',
+        category: 'outerwear',
+        price: 2290,
+        sizes: ['38', '40', '42', '44', '46'],
+        image: 'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=800&q=85',
+        name: { ar: 'سترة كحلية مفصلة بحزام فوق قميص أبيض', tr: 'Kemerli Lacivert Yelek & Beyaz Gömlek', en: 'Belted Navy Vest & Crisp White Shirt' },
+        desc: { ar: 'تنسيق أنيق يجمع بين القميص القطني الأبيض والسترة الكحلية المحددة بحزام.', tr: 'Beyaz gömlek üzerinde kemer detaylı şık lacivert yelek görünümü.', en: 'Tailored navy layering piece paired with a crisp white shirt and waist belt.' }
+      },
+      {
+        id: 'p2',
+        category: 'sets',
+        price: 1950,
+        sizes: ['38', '40', '42', '44', '46'],
+        image: 'https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=800&q=85',
+        name: { ar: 'طقم بني طبيعي مريح للرحلات والنهار', tr: 'Doğal Kahve Rahat İkili Takım', en: 'Earthy Brown Everyday Set' },
+        desc: { ar: 'طقم انسيابي بلون بني دافئ بقصّة مريحة تناسب الأجواء المشمسة والمنعشة.', tr: 'Günlük kullanım ve açık hava için rahat kesim kahverengi takım.', en: 'Relaxed brown set crafted for comfortable movement and effortless style.' }
+      },
+      {
+        id: 'p3',
+        category: 'dresses',
+        price: 2150,
+        sizes: ['38', '40', '42', '44', '46'],
+        image: 'https://images.unsplash.com/photo-1583391733956-6c78276477e2?auto=format&fit=crop&w=800&q=85',
+        name: { ar: 'إطلالة محتشمة ببلوزة مشجرة وبنطال بيج واسع', tr: 'Desenli Bluz & Geniş Paça Bej Pantolon', en: 'Floral Blouse & Wide Beige Trousers' },
+        desc: { ar: 'بلوزة بنقشة ناعمة وحزام خصر منسقة مع بنطال واسع باللون البيج الهادئ.', tr: 'Zarif desenli üst ve geniş paça bej pantolondan oluşan dengeli kombin.', en: 'Soft patterned top with waist tie paired with flowing beige wide-leg trousers.' }
+      },
+      {
+        id: 'p4',
+        category: 'tops',
+        price: 1480,
+        sizes: ['38', '40', '42', '44', '46'],
+        image: 'https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=800&q=85',
+        name: { ar: 'بلوزة كريمية بتطريز ناعم مع تنورة مشجرة', tr: 'Krem Nakışlı Bluz & Desenli Etek', en: 'Cream Embroidered Blouse & Printed Skirt' },
+        desc: { ar: 'بلوزة كريمية بتفاصيل أنثوية هادئة منسقة مع تنورة بنقشة دافئة.', tr: 'Zarif detaylara sahip krem bluz ve sıcak tonlarda desenli etek.', en: 'Delicate cream blouse paired with a warm patterned skirt for refined days.' }
+      },
+      {
+        id: 'p5',
+        category: 'bottoms',
+        price: 1290,
+        sizes: ['38', '40', '42', '44', '46'],
+        image: 'https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&w=800&q=85',
+        name: { ar: 'بنطال واسع عالي الخصر بلون الرمل', tr: 'Kum Rengi Yüksek Bel Geniş Pantolon', en: 'Sand High-Waist Wide Trousers' },
+        desc: { ar: 'بنطال بقصّة مستقيمة واسعة تمنح طولاً وانسيابية مريحة طوال اليوم.', tr: 'Gün boyu rahatlık ve zarif duruş sunan yüksek bel geniş paça pantolon.', en: 'Clean high-waist wide trousers with fluid drape for all-day comfort.' }
+      },
+      {
+        id: 'p6',
+        category: 'accessories',
+        price: 790,
+        sizes: ['38', '40', '42', '44'],
+        image: 'https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=800&q=85',
+        name: { ar: 'حقيبة يد جلدية هادئة بلون الكراميل', tr: 'Karamel Tonlarında Zarif El Çantası', en: 'Caramel Structured Handbag' },
+        desc: { ar: 'حقيبة يومية بتصميم بسيط يكمّل مختلف الإطلالات الكلاسيكية والعصرية.', tr: 'Farklı kombinlerle kolayca uyum sağlayan sade ve şık çanta.', en: 'Minimalist structured bag that completes both casual and tailored outfits.' }
+      },
+      {
+        id: 'p7',
+        category: 'sale',
+        price: 1190,
+        sizes: ['38', '40', '42', '44'],
+        image: 'https://images.unsplash.com/photo-1564257631407-4deb25f9c8e7?auto=format&fit=crop&w=800&q=85',
+        name: { ar: 'قميص كتان ناعم — عرض خاص', tr: 'Yumuşak Keten Gömlek — Özel Fiyat', en: 'Soft Linen Shirt — Special Offer' },
+        desc: { ar: 'قطعة أساسية خفيفة بقصّة مريحة ومتوفرة ضمن عروض التشكيلة.', tr: 'Sezon seçkisinde özel fiyatla sunulan rahat kesim keten gömlek.', en: 'Lightweight staple shirt in a relaxed cut featured in our seasonal offer.' }
+      },
+      {
+        id: 'p8',
+        category: 'new',
+        price: 1850,
+        sizes: ['38', '40', '42', '44', '46'],
+        image: 'https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?auto=format&fit=crop&w=800&q=85',
+        name: { ar: 'فستان انسيابي بطول كامل بلون التراب', tr: 'Toprak Tonlarında Uzun Akıcı Elbise', en: 'Earth-Tone Full-Length Flow Dress' },
+        desc: { ar: 'تصميم جديد بقصّة ناعمة وأكمام مريحة لإطلالة هادئة ومميزة.', tr: 'Rahat kol kesimi ve akıcı formuyla yeni sezon zarif elbise.', en: 'New-season flowing dress with soft movement and understated elegance.' }
+      }
+    ];
+
+    const LOOKS = [
+      {
+        id: 'l1',
+        image: 'https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=900&q=85',
+        title: { ar: 'إطلالة المدينة العصرية', tr: 'Şehir Şıklığı Kombini', en: 'Modern City Edit' },
+        subtitle: { ar: 'تنسيق عملي متكامل يجمع بين القميص والبنطال والحقيبة', tr: 'Gömlek, pantolon ve çantadan oluşan uyumlu şehir kombini', en: 'Coordinated shirt, trousers, and bag for effortless city days' },
+        items: ['p7', 'p5', 'p6']
+      },
+      {
+        id: 'l2',
+        image: 'https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=900&q=85',
+        title: { ar: 'إطلالة نهارية هادئة', tr: 'Sakin Gündüz Kombini', en: 'Calm Daytime Look' },
+        subtitle: { ar: 'ألوان متناغمة ولمسات ناعمة لإطلالة مريحة طوال اليوم', tr: 'Gün boyu rahat hissettiren uyumlu tonlar ve zarif dokular', en: 'Harmonious tones and gentle textures for all-day ease' },
+        items: ['p3', 'p4', 'p6']
+      },
+      {
+        id: 'l3',
+        image: 'https://images.unsplash.com/photo-1469334031218-e382a71b716b?auto=format&fit=crop&w=900&q=85',
+        title: { ar: 'إطلالة المساء واللقاءات', tr: 'Akşam & Buluşma Kombini', en: 'Evening & Gathering Look' },
+        subtitle: { ar: 'انسيابية راقية وتفاصيل دقيقة تبرز حضورك بأناقة', tr: 'Zarif duruş ve özenli detaylarla öne çıkan özel kombin', en: 'Fluid elegance and refined details suited for special gatherings' },
+        items: ['p8', 'p1', 'p5']
+      }
+    ];
+
+    const SOCIAL_ACCOUNTS = [
+      {
+        id: 'instagram',
+        name: 'Instagram',
+        url: 'https://www.instagram.com/elina.fashion.tr/?hl=ar',
+        iconSvg: `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>`
+      },
+      {
+        id: 'facebook',
+        name: 'Facebook',
+        url: 'https://www.facebook.com/profile.php?id=61596626415690&locale=ar_AR',
+        iconSvg: `<svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M13.5 22v-8.2h2.8l.4-3.2h-3.2V8.5c0-.9.3-1.6 1.6-1.6h1.7V4c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.4H7.5v3.2h2.8V22h3.2z"/></svg>`
+      },
+      {
+        id: 'tiktok',
+        name: 'TikTok',
+        url: 'https://www.tiktok.com/@elina.fashion.tr',
+        iconSvg: `<svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M19.6 6.7a4.6 4.6 0 0 1-3.1-3.1V3h-3v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .6 0 .8.1V9.8a5.6 5.6 0 1 0 4.8 5.6V8.9a7.6 7.6 0 0 0 4.4 1.4V7.3c-.5 0-.9-.2-1.3-.6z"/></svg>`
+      }
+    ];
+
+    const state = {
+      lang: 'ar',
+      category: 'new',
+      search: '',
+      cart: [],
+      favorites: [],
+      quickProductId: null,
+      quickSize: '40'
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    function formatTRY(num) {
+      return `${Number(num).toLocaleString('en-US')} ₺`;
+    }
+
+    function showToast(msg) {
+      const el = document.createElement('div');
+      el.className = 'toast-anim pointer-events-auto bg-black text-white text-xs px-4 py-2.5 shadow-lg border border-white/15';
+      el.textContent = msg;
+      $('toastArea').appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.2s ease';
+        setTimeout(() => {
+          if (el.parentNode) el.parentNode.removeChild(el);
+        }, 200);
+      }, 2400);
+    }
+
+    function setText(id, text) {
+      const el = $(id);
+      if (el) el.textContent = text;
+    }
+
+    function setLanguage(lang) {
+      const t = I18N[lang] || I18N.ar;
+      state.lang = lang;
+      document.documentElement.lang = lang;
+      document.documentElement.dir = t.dir;
+
+      document.querySelectorAll('.lang-btn').forEach((btn) => {
+        const active = btn.dataset.lang === lang;
+        btn.className = active
+          ? 'lang-btn font-bold underline underline-offset-4 text-black cursor-pointer'
+          : 'lang-btn text-[#555] hover:text-black cursor-pointer';
+      });
+
+      setText('announcementText', t.announcement);
+      setText('loginLabel', t.login);
+      setText('favLabel', t.favorites);
+      setText('cartLabel', t.cart);
+      if ($('headerSearchInput')) $('headerSearchInput').placeholder = t.searchPlaceholder;
+      if ($('footerSearchInput')) $('footerSearchInput').placeholder = t.footerSearch;
+      setText('heroKicker', t.heroKicker);
+      setText('heroTagline', t.heroTagline);
+      setText('heroShopBtn', t.heroShopBtn);
+      setText('showAllBtn', t.showAll);
+      setText('catalogSub', t.catalogSub);
+      setText('emptyGridMsg', t.emptyGrid);
+      setText('resetSearchBtn', t.resetFilters);
+      setText('looksHeading', t.looksHeading);
+      setText('looksSub', t.looksSub);
+      setText('socialHeading', t.socialHeading);
+      setText('footerDesc', t.footerDesc);
+      setText('footerCatsTitle', t.footerCatsTitle);
+      setText('footerCareTitle', t.footerCareTitle);
+      setText('footerSocialTitle', t.footerSocialTitle);
+      setText('footerNote', t.footerNote);
+      setText('drawerTitle', t.drawerTitle);
+      setText('drawerSubtotalLabel', t.subtotal);
+      setText('drawerCheckoutBtn', t.checkout);
+      setText('favModalTitle', t.favTitle);
+      setText('loginModalTitle', t.loginTitle);
+      setText('emailFieldLabel', t.emailLabel);
+      setText('loginSubmitBtn', t.loginBtn);
+      setText('quickModalTitle', t.quickView);
+      setText('quickSizePrompt', t.selectSize);
+      setText('quickAddBtn', t.addToCart);
+
+      renderCategoryNav();
+      renderProducts();
+      renderLooks();
+      renderSocialSection();
+      renderFooterMenus();
+      renderDrawer();
+      renderFavoritesModal();
+    }
+
+    function renderSocialSection() {
+      $('socialGrid').innerHTML = SOCIAL_ACCOUNTS.map(
+        (acc) => `
+          <a
+            href="${acc.url}"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="${acc.name}"
+            title="${acc.name}"
+            class="w-10 h-10 rounded-full border border-[#141414] text-[#141414] hover:bg-[#141414] hover:text-white flex items-center justify-center transition-colors"
+          >
+            ${acc.iconSvg}
+          </a>
+        `
+      ).join('');
+    }
+
+    function renderFooterMenus() {
+      const t = I18N[state.lang];
+      $('footerCatsList').innerHTML = Object.entries(t.cats)
+        .map(
+          ([key, label]) => `
+            <li>
+              <button type="button" data-fcat="${key}" class="footer-cat-btn hover:text-white hover:underline cursor-pointer">${label}</button>
+            </li>
+          `
+        )
+        .join('');
+
+      $('footerCatsList').querySelectorAll('.footer-cat-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.category = btn.dataset.fcat;
+          syncSearch('');
+          renderCategoryNav();
+          $('catalogSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      });
+
+      $('footerCareList').innerHTML = t.careLinks
+        .map(
+          (item) => `
+            <li>
+              <button type="button" data-care="${item.action}" class="footer-care-btn hover:text-white hover:underline cursor-pointer">${item.label}</button>
+            </li>
+          `
+        )
+        .join('');
+
+      $('footerCareList').querySelectorAll('.footer-care-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (btn.dataset.care === 'login') {
+            $('loginModal').classList.remove('hidden');
+            $('loginModal').classList.add('flex');
+          } else {
+            showToast(btn.textContent);
+          }
+        });
+      });
+
+      $('footerSocialIcons').innerHTML = SOCIAL_ACCOUNTS.map(
+        (acc) => `
+          <a
+            href="${acc.url}"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="${acc.name}"
+            title="${acc.name}"
+            class="w-9 h-9 rounded-full bg-white/10 hover:bg-white hover:text-[#141414] text-white flex items-center justify-center transition-colors"
+          >
+            ${acc.iconSvg}
+          </a>
+        `
+      ).join('');
+    }
+
+    function renderCategoryNav() {
+      const t = I18N[state.lang];
+      const entries = Object.entries(t.cats);
+      $('categoryNav').innerHTML = entries
+        .map(([key, label]) => {
+          const active = state.category === key && !state.search.trim();
+          return `
+            <button
+              type="button"
+              data-cat="${key}"
+              class="cat-link shrink-0 pb-1 border-b-2 transition-colors cursor-pointer ${
+                active ? 'border-black font-bold text-black' : 'border-transparent text-[#222] hover:text-black'
+              }"
+            >
+              ${label}
+            </button>
+          `;
+        })
+        .join('');
+
+      document.querySelectorAll('.cat-link').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.category = btn.dataset.cat;
+          state.search = '';
+          $('headerSearchInput').value = '';
+          $('footerSearchInput').value = '';
+          renderCategoryNav();
+          renderProducts();
+          $('catalogSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      });
+    }
+
+    function renderProducts() {
+      const t = I18N[state.lang];
+      const q = state.search.trim().toLowerCase();
+
+      $('catalogHeading').textContent = q
+        ? `${t.searchPlaceholder} "${state.search.trim()}"`
+        : (t.cats[state.category] || t.cats.new);
+
+      const list = PRODUCTS.filter((p) => {
+        const matchesCat = q || state.category === 'all' || state.category === 'new' ? true : p.category === state.category;
+        const matchesSearch =
+          !q ||
+          p.name[state.lang].toLowerCase().includes(q) ||
+          p.name.en.toLowerCase().includes(q) ||
+          p.desc[state.lang].toLowerCase().includes(q);
+        return matchesCat && matchesSearch;
+      });
+
+      if (!list.length) {
+        $('grid').innerHTML = '';
+        $('emptyGridBox').classList.remove('hidden');
+        return;
+      }
+
+      $('emptyGridBox').classList.add('hidden');
+      $('grid').innerHTML = list
+        .map((p) => {
+          const isFav = state.favorites.includes(p.id);
+          return `
+            <article class="bg-white border border-[#ece8e2] flex flex-col justify-between group">
+              <div>
+                <div class="relative aspect-card bg-[#f7f5f2] overflow-hidden">
+                  <img
+                    src="${p.image}"
+                    onerror="this.src='https://placehold.co/500x700/ece8e2/141414?text=ELINA'"
+                    alt="${p.name[state.lang]}"
+                    class="w-full h-full object-cover group-hover:scale-103 transition-transform duration-300"
+                  />
+                  <button
+                    type="button"
+                    data-fav-id="${p.id}"
+                    aria-label="${t.favorites}"
+                    class="toggle-fav-btn absolute top-3 end-3 w-8 h-8 bg-white/90 hover:bg-white text-black flex items-center justify-center shadow-2xs cursor-pointer"
+                  >
+                    ${isFav ? '♥' : '♡'}
+                  </button>
+                  <button
+                    type="button"
+                    data-qv-id="${p.id}"
+                    class="qv-btn absolute bottom-3 inset-x-3 bg-white/95 hover:bg-white text-black py-2 text-xs font-semibold border border-[#e6e2dc] cursor-pointer"
+                  >
+                    ${t.quickView}
+                  </button>
+                </div>
+                <div class="p-3.5 space-y-1">
+                  <p class="text-[11px] text-[#6e6862]">${t.cats[p.category] || p.category}</p>
+                  <h3 class="text-sm font-bold text-[#141414] line-clamp-1">${p.name[state.lang]}</h3>
+                  <p class="text-xs text-[#6e6862] line-clamp-2">${p.desc[state.lang]}</p>
+                </div>
+              </div>
+              <div class="px-3.5 pb-3.5 pt-2 border-t border-[#f2efe9] flex items-center justify-between gap-2">
+                <span class="text-sm font-bold text-[#141414]">${formatTRY(p.price)}</span>
+                <button
+                  type="button"
+                  data-add-id="${p.id}"
+                  class="card-add-btn bg-black hover:bg-[#2c2c2c] text-white px-3 py-1.5 text-xs font-semibold cursor-pointer"
+                >
+                  ${t.addToCart}
+                </button>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+
+      document.querySelectorAll('.toggle-fav-btn').forEach((btn) => {
+        btn.addEventListener('click', () => toggleFavorite(btn.dataset.favId));
+      });
+
+      document.querySelectorAll('.qv-btn').forEach((btn) => {
+        btn.addEventListener('click', () => openQuickView(btn.dataset.qvId));
+      });
+
+      document.querySelectorAll('.card-add-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const prod = PRODUCTS.find((item) => item.id === btn.dataset.addId);
+          if (prod) {
+            const sz = prod.sizes.includes('40') ? '40' : prod.sizes[0];
+            addToCart(prod.id, sz, 1);
+          }
+        });
+      });
+    }
+
+    function renderLooks() {
+      const t = I18N[state.lang];
+      $('looks').innerHTML = LOOKS.map(
+        (look) => `
+          <article class="bg-white border border-[#e6e2dc] flex flex-col justify-between">
+            <div>
+              <div class="aspect-look bg-[#ece8e2] overflow-hidden">
+                <img
+                  src="${look.image}"
+                  onerror="this.src='https://placehold.co/600x750/ece8e2/141414?text=ELINA+LOOK'"
+                  alt="${look.title[state.lang]}"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+              <div class="p-4 space-y-1">
+                <h3 class="text-base font-bold text-[#141414]">${look.title[state.lang]}</h3>
+                <p class="text-xs text-[#6e6862]">${look.subtitle[state.lang]}</p>
+              </div>
+            </div>
+            <div class="px-4 pb-4">
+              <button
+                type="button"
+                data-look-id="${look.id}"
+                class="add-look-btn w-full bg-black hover:bg-[#2c2c2c] text-white py-2.5 text-xs font-semibold cursor-pointer"
+              >
+                ${t.addLookBtn}
+              </button>
+            </div>
+          </article>
+        `
+      ).join('');
+
+      document.querySelectorAll('.add-look-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const look = LOOKS.find((l) => l.id === btn.dataset.lookId);
+          if (!look) return;
+          look.items.forEach((pid) => {
+            const p = PRODUCTS.find((item) => item.id === pid);
+            const sz = p && p.sizes.includes('40') ? '40' : p ? p.sizes[0] : '40';
+            addToCart(pid, sz, 1, true);
+          });
+          showToast(t.lookAddedToast(look.title[state.lang]));
+        });
+      });
+    }
+
+    function toggleFavorite(prodId) {
+      const t = I18N[state.lang];
+      const prod = PRODUCTS.find((p) => p.id === prodId);
+      if (!prod) return;
+      const idx = state.favorites.indexOf(prodId);
+      if (idx >= 0) {
+        state.favorites.splice(idx, 1);
+        showToast(t.favRemoved(prod.name[state.lang]));
+      } else {
+        state.favorites.push(prodId);
+        showToast(t.favAdded(prod.name[state.lang]));
+      }
+      updateBadges();
+      renderProducts();
+      renderFavoritesModal();
+    }
+
+    function renderFavoritesModal() {
+      const t = I18N[state.lang];
+      if (!state.favorites.length) {
+        $('favModalBody').innerHTML = `<p class="text-sm text-[#6e6862] text-center py-8">${t.emptyFav}</p>`;
+        return;
+      }
+      $('favModalBody').innerHTML = state.favorites
+        .map((id) => {
+          const p = PRODUCTS.find((item) => item.id === id);
+          if (!p) return '';
+          return `
+            <div class="flex items-center justify-between gap-3 p-3 border border-[#ece8e2] bg-[#faf9f7]">
+              <div class="flex items-center gap-3 min-w-0">
+                <img src="${p.image}" alt="${p.name[state.lang]}" class="w-12 h-16 object-cover shrink-0" />
+                <div class="min-w-0">
+                  <p class="text-xs font-bold text-[#141414] truncate">${p.name[state.lang]}</p>
+                  <p class="text-xs text-[#6e6862] mt-0.5">${formatTRY(p.price)}</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" data-fav-to-cart="${p.id}" class="fav-cart-btn bg-black text-white px-2.5 py-1.5 text-[11px] font-semibold cursor-pointer">${t.addToCart}</button>
+                <button type="button" data-fav-rm="${p.id}" class="fav-rm-btn border border-[#d8d3cb] px-2 py-1.5 text-[11px] cursor-pointer">✕</button>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+
+      $('favModalBody').querySelectorAll('.fav-cart-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          addToCart(btn.dataset.favToCart, '40', 1);
+        });
+      });
+
+      $('favModalBody').querySelectorAll('.fav-rm-btn').forEach((btn) => {
+        btn.addEventListener('click', () => toggleFavorite(btn.dataset.favRm));
+      });
+    }
+
+    function openQuickView(prodId) {
+      const p = PRODUCTS.find((item) => item.id === prodId);
+      if (!p) return;
+      const t = I18N[state.lang];
+      state.quickProductId = p.id;
+      state.quickSize = p.sizes.includes('40') ? '40' : p.sizes[0];
+
+      $('quickImg').src = p.image;
+      $('quickImg').alt = p.name[state.lang];
+      $('quickCatLabel').textContent = t.cats[p.category] || p.category;
+      $('quickName').textContent = p.name[state.lang];
+      $('quickPrice').textContent = formatTRY(p.price);
+      $('quickDesc').textContent = p.desc[state.lang];
+
+      $('quickSizesBox').innerHTML = p.sizes
+        .map((sz) => {
+          const active = state.quickSize === sz;
+          return `
+            <button type="button" data-qsz="${sz}" class="qsz-btn px-3 py-1.5 text-xs font-bold border cursor-pointer ${
+              active ? 'bg-black text-white border-black' : 'bg-white text-black border-[#d8d3cb]'
+            }">${sz}</button>
+          `;
+        })
+        .join('');
+
+      $('quickSizesBox').querySelectorAll('.qsz-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.quickSize = btn.dataset.qsz;
+          openQuickView(p.id);
+        });
+      });
+
+      $('quickModal').classList.remove('hidden');
+      $('quickModal').classList.add('flex');
+    }
+
+    function closeQuickView() {
+      $('quickModal').classList.add('hidden');
+      $('quickModal').classList.remove('flex');
+      state.quickProductId = null;
+    }
+
+    function addToCart(prodId, size = '40', qty = 1, silent = false) {
+      const p = PRODUCTS.find((item) => item.id === prodId);
+      if (!p) return;
+      $('drawerOrderMsg').classList.add('hidden');
+
+      const existing = state.cart.find((c) => c.prodId === prodId && c.size === size);
+      if (existing) {
+        existing.qty += qty;
+      } else {
+        state.cart.push({ prodId, size, qty });
+      }
+      updateBadges();
+      renderDrawer();
+      if (!silent) {
+        showToast(I18N[state.lang].addedToast(p.name[state.lang], size));
+      }
+    }
+
+    function updateBadges() {
+      const totalItems = state.cart.reduce((s, item) => s + item.qty, 0);
+      $('cartCountBadge').textContent = String(totalItems);
+      $('favCountBadge').textContent = String(state.favorites.length);
+    }
+
+    function renderDrawer() {
+      const t = I18N[state.lang];
+      const subtotal = state.cart.reduce((sum, item) => {
+        const p = PRODUCTS.find((x) => x.id === item.prodId);
+        return sum + (p ? p.price * item.qty : 0);
+      }, 0);
+
+      $('drawerSubtotalVal').textContent = formatTRY(subtotal);
+      $('drawerCheckoutBtn').disabled = state.cart.length === 0;
+
+      if (!state.cart.length) {
+        $('drawerBody').innerHTML = `<p class="text-sm text-[#6e6862] text-center py-10">${t.emptyCart}</p>`;
+        return;
+      }
+
+      $('drawerBody').innerHTML = state.cart
+        .map((item, i) => {
+          const p = PRODUCTS.find((x) => x.id === item.prodId);
+          if (!p) return '';
+          return `
+            <div class="flex gap-3 p-3 border border-[#ece8e2] bg-[#faf9f7]">
+              <img src="${p.image}" alt="${p.name[state.lang]}" class="w-14 h-20 object-cover shrink-0" />
+              <div class="flex-1 min-w-0">
+                <div class="flex items-start justify-between gap-2">
+                  <p class="text-xs font-bold text-[#141414] truncate">${p.name[state.lang]}</p>
+                  <button type="button" data-rm-i="${i}" class="rm-cart-item text-xs text-[#6e6862] hover:text-black cursor-pointer">✕</button>
+                </div>
+                <p class="text-[11px] text-[#6e6862] mt-0.5">${t.sizeShort}: ${item.size}</p>
+                <div class="mt-2 flex items-center justify-between">
+                  <div class="inline-flex items-center border border-[#d8d3cb] bg-white">
+                    <button type="button" data-chg-i="${i}" data-d="-1" class="chg-qty px-2 py-0.5 text-xs font-bold cursor-pointer">−</button>
+                    <span class="px-2.5 text-xs font-bold">${item.qty}</span>
+                    <button type="button" data-chg-i="${i}" data-d="1" class="chg-qty px-2 py-0.5 text-xs font-bold cursor-pointer">+</button>
+                  </div>
+                  <span class="text-xs font-bold">${formatTRY(p.price * item.qty)}</span>
+                </div>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+
+      $('drawerBody').querySelectorAll('.chg-qty').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.dataset.chgI);
+          const d = Number(btn.dataset.d);
+          if (!state.cart[idx]) return;
+          state.cart[idx].qty += d;
+          if (state.cart[idx].qty <= 0) state.cart.splice(idx, 1);
+          updateBadges();
+          renderDrawer();
+        });
+      });
+
+      $('drawerBody').querySelectorAll('.rm-cart-item').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.cart.splice(Number(btn.dataset.rmI), 1);
+          updateBadges();
+          renderDrawer();
+        });
+      });
+    }
+
+    function openDrawer() {
+      $('drawer').classList.remove('hidden');
+      $('drawer').classList.add('flex');
+    }
+
+    function closeDrawer() {
+      $('drawer').classList.add('hidden');
+      $('drawer').classList.remove('flex');
+    }
+
+    function syncSearch(value) {
+      state.search = value;
+      if ($('headerSearchInput') && $('headerSearchInput').value !== value) {
+        $('headerSearchInput').value = value;
+      }
+      if ($('footerSearchInput') && $('footerSearchInput').value !== value) {
+        $('footerSearchInput').value = value;
+      }
+      renderProducts();
+    }
+
+    function buildWhatsAppInvoiceUrl(cartItems, subtotal) {
+      const t = I18N[state.lang];
+      const lines = [t.invoiceHeader, '------------------------------'];
+      cartItems.forEach((item) => {
+        const p = PRODUCTS.find((x) => x.id === item.prodId);
+        if (!p) return;
+        lines.push(t.invoiceItem(p.name[state.lang], item.size, item.qty, p.price * item.qty));
+      });
+      lines.push('------------------------------');
+      lines.push(t.invoiceTotal(subtotal.toLocaleString('en-US')));
+      return `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(lines.join('\n'))}`;
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('.lang-btn').forEach((btn) => {
+        btn.addEventListener('click', () => setLanguage(btn.dataset.lang));
+      });
+
+      $('headerSearchInput').addEventListener('input', (e) => syncSearch(e.target.value));
+      $('footerSearchInput').addEventListener('input', (e) => syncSearch(e.target.value));
+
+      $('showAllBtn').addEventListener('click', () => {
+        state.category = 'all';
+        syncSearch('');
+        renderCategoryNav();
+      });
+
+      $('resetSearchBtn').addEventListener('click', () => {
+        state.category = 'new';
+        syncSearch('');
+        renderCategoryNav();
+      });
+
+      $('openCartBtn').addEventListener('click', openDrawer);
+      $('closeDrawerBtn').addEventListener('click', closeDrawer);
+      $('drawer').addEventListener('click', (e) => {
+        if (e.target === $('drawer')) closeDrawer();
+      });
+
+      $('drawerCheckoutBtn').addEventListener('click', () => {
+        if (!state.cart.length) return;
+        const snapshotCart = state.cart.map((item) => ({ ...item }));
+        const subtotal = snapshotCart.reduce((sum, item) => {
+          const p = PRODUCTS.find((x) => x.id === item.prodId);
+          return sum + (p ? p.price * item.qty : 0);
+        }, 0);
+        const waUrl = buildWhatsAppInvoiceUrl(snapshotCart, subtotal);
+        const t = I18N[state.lang];
+
+        $('drawerOrderMsg').innerHTML = `
+          <p>${t.checkoutDone(subtotal.toLocaleString('en-US'))}</p>
+          <a
+            href="${waUrl}"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-block bg-[#25d366] hover:bg-[#1ebe5a] text-white font-semibold px-3 py-1.5 rounded-xs"
+          >${t.openWaInvoice}</a>
+        `;
+        $('drawerOrderMsg').classList.remove('hidden');
+
+        window.open(waUrl, '_blank', 'noopener,noreferrer');
+
+        state.cart = [];
+        updateBadges();
+        renderDrawer();
+      });
+
+      $('openFavBtn').addEventListener('click', () => {
+        renderFavoritesModal();
+        $('favModal').classList.remove('hidden');
+        $('favModal').classList.add('flex');
+      });
+      $('closeFavModalBtn').addEventListener('click', () => {
+        $('favModal').classList.add('hidden');
+        $('favModal').classList.remove('flex');
+      });
+
+      $('openLoginBtn').addEventListener('click', () => {
+        $('loginModal').classList.remove('hidden');
+        $('loginModal').classList.add('flex');
+      });
+      $('closeLoginModalBtn').addEventListener('click', () => {
+        $('loginModal').classList.add('hidden');
+        $('loginModal').classList.remove('flex');
+      });
+      $('loginForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const email = $('loginEmail').value.trim();
+        if (!email) return;
+        $('loginStatusMsg').textContent = I18N[state.lang].loggedInMsg(email);
+        $('loginStatusMsg').classList.remove('hidden');
+      });
+
+      $('closeQuickModalBtn').addEventListener('click', closeQuickView);
+      $('quickModal').addEventListener('click', (e) => {
+        if (e.target === $('quickModal')) closeQuickView();
+      });
+      $('quickAddBtn').addEventListener('click', () => {
+        if (state.quickProductId) {
+          addToCart(state.quickProductId, state.quickSize, 1);
+          closeQuickView();
+          openDrawer();
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeDrawer();
+          closeQuickView();
+          $('favModal').classList.add('hidden');
+          $('favModal').classList.remove('flex');
+          $('loginModal').classList.add('hidden');
+          $('loginModal').classList.remove('flex');
+        }
+      });
+
+      setLanguage('ar');
+    });
+  </script>
+</body>
+</html>
